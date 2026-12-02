@@ -100,18 +100,27 @@
     }
   }
 
-  function playCue(channel) {
-    const settings = preferences.channels[channel];
+  function cueChannel(kind) { return kind === 'scroll' ? 'scroll' : 'interface'; }
+
+  function cueAllowed(kind) {
+    const settings = preferences.channels[cueChannel(kind)];
     const master = preferences.channels.master;
-    if (!preferences.enabled || master.muted || !master.volume || settings.muted || !settings.volume || context?.state !== 'running') return false;
+    return preferences.enabled && !master.muted && master.volume > 0 && !settings.muted && settings.volume > 0;
+  }
+
+  function playCue(kind) {
+    const channel = cueChannel(kind);
+    if (!cueAllowed(kind) || context?.state !== 'running') return false;
+    const previous = activeCues[channel];
+    if (kind === 'hover' && previous?.kind === 'select') return false;
     const source = context.createBufferSource();
-    buffers[channel] ??= buffer(galleryVoices.cue(channel, context.sampleRate));
-    source.buffer = buffers[channel];
+    buffers[kind] ??= buffer(galleryVoices.cue(kind, context.sampleRate));
+    source.buffer = buffers[kind];
     source.connect(gains[channel]);
-    activeCues[channel]?.stop();
-    activeCues[channel] = source;
+    activeCues[channel] = { kind, source };
+    previous?.source.stop();
     source.addEventListener('ended', () => {
-      if (activeCues[channel] === source) delete activeCues[channel];
+      if (activeCues[channel]?.source === source) delete activeCues[channel];
       source.disconnect();
     }, { once: true });
     source.start();
@@ -157,24 +166,74 @@
   }
 
   for (const button of document.querySelectorAll('[data-audio-test]')) {
-    button.addEventListener('click', () => {
-      const channel = button.dataset.audioTest;
+    button.addEventListener('click', async () => {
+      const kind = button.dataset.audioTest;
       const master = preferences.channels.master;
-      const settings = preferences.channels[channel];
+      const settings = preferences.channels[cueChannel(kind)];
       if (master.muted) mixerStatus.textContent = 'Master is muted.';
       else if (settings.muted) mixerStatus.textContent = 'This channel is muted.';
       else if (!master.volume || !settings.volume) mixerStatus.textContent = 'Raise the master and channel levels above 0% to hear the cue.';
-      else if (!playCue(channel)) mixerStatus.textContent = 'Enable sound to hear the cue.';
-      else mixerStatus.textContent = '';
+      else if (!preferences.enabled) mixerStatus.textContent = 'Enable sound to hear the cue.';
+      else {
+        if (context?.state !== 'running') await start();
+        const played = playCue(kind);
+        mixerStatus.textContent = played ? `Played ${kind} cue.`
+          : context?.state === 'running' ? 'Try again after the select cue.' : 'Enable sound to hear the cue.';
+      }
+    });
+  }
+
+  const menuLinks = document.querySelectorAll('.menu a, .title-bar a, .sound-mixer-link a');
+  let navigating = false;
+  for (const link of menuLinks) {
+    link.addEventListener('click', event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
+        || link.hasAttribute('download') || (link.target && link.target !== '_self') || link.origin !== location.origin
+        || !cueAllowed('select')) return;
+      event.preventDefault();
+      if (navigating) return;
+      navigating = true;
+
+      // An ordinary page load destroys its AudioContext. Let the brief cue finish.
+      let fallback;
+      let finished = false;
+      const navigate = () => {
+        if (finished) return;
+        finished = true;
+        clearTimeout(fallback);
+        location.assign(link.href);
+      };
+      const playThenNavigate = () => {
+        if (finished) return;
+        if (playCue('select')) setTimeout(navigate, Math.ceil(buffers.select.duration * 1000) + 12);
+        else navigate();
+      };
+      if (context?.state === 'running') playThenNavigate();
+      else {
+        // A browser that suspended audio after navigation may resume on this click.
+        fallback = setTimeout(navigate, 225);
+        void start().then(() => {
+          if (context?.state !== 'running') return;
+          clearTimeout(fallback);
+          playThenNavigate();
+        });
+      }
+    });
+  }
+  for (const input of document.querySelectorAll('.work-strip input[type="radio"]')) {
+    input.addEventListener('change', async () => {
+      if (!input.checked || !cueAllowed('select')) return;
+      if (context?.state !== 'running') await start();
+      if (input.checked) playCue('select');
     });
   }
 
   let lastTarget;
-  for (const item of document.querySelectorAll('.menu a, .work-strip label')) {
+  for (const item of [...menuLinks, ...document.querySelectorAll('.work-strip label')]) {
     const enter = () => {
       if (item === lastTarget) return;
       lastTarget = item;
-      playCue('interface');
+      playCue('hover');
     };
     const leave = () => {
       if (item === lastTarget && !item.matches(':hover, :focus-within')) lastTarget = null;
@@ -233,6 +292,7 @@
   }
 
   window.addEventListener('pageshow', event => {
+    navigating = false;
     if (!event.persisted) return;
     preferences = readPreferences();
     update();
