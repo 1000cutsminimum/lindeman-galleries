@@ -12,10 +12,14 @@
     <h1>Collage</h1>
     <div class="collage">
       <fieldset class="work-list">
-        <legend>Selected work</legend>
-        <label><input type="radio" name="work" id="warm-field" aria-controls="preview-warm-field" checked> Warm Field</label>
-        <label><input type="radio" name="work" id="low-tide" aria-controls="preview-low-tide"> Low Tide</label>
-        <label><input type="radio" name="work" id="quiet-form" aria-controls="preview-quiet-form"> Quiet Form</label>
+        <legend>Works</legend>
+        <div class="work-strip">
+          <!-- Replace each thumbnail placeholder with an img using class="work-thumb"
+               and alt="". The visible title is the control's accessible name. -->
+          <label><input type="radio" name="work" id="warm-field" aria-controls="preview-warm-field" checked><span class="work-thumb" aria-hidden="true">01</span><span>Warm Field</span></label>
+          <label><input type="radio" name="work" id="low-tide" aria-controls="preview-low-tide"><span class="work-thumb" aria-hidden="true">02</span><span>Low Tide</span></label>
+          <label><input type="radio" name="work" id="quiet-form" aria-controls="preview-quiet-form"><span class="work-thumb" aria-hidden="true">03</span><span>Quiet Form</span></label>
+        </div>
       </fieldset>
       <div class="work-preview" aria-live="polite">
         <!-- Replace each placeholder with an image using class="work-art",
