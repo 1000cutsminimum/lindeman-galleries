@@ -34,7 +34,7 @@ const galleryVoices = (() => {
   }
 
   function cue(kind, rate) {
-    const duration = { hover: .035, select: .118, scroll: .18 }[kind];
+    const duration = { hover: .035, select: .118, back: .101, scroll: .18 }[kind];
     const samples = new Float32Array(Math.round(duration * rate));
     if (kind === 'scroll') {
       for (let frame = 0; frame < samples.length; frame++) {
@@ -60,8 +60,10 @@ const galleryVoices = (() => {
       return normalize(samples, .17);
     }
 
-    // Confirmation is still a rising, ringing pair.
-    const notes = [[0, .056, 880, 24, .74], [.026, .092, 1320, -18, 1]];
+    // Confirmation rises. Return is a quieter descending pair.
+    const notes = kind === 'back'
+      ? [[0, .048, 760, -8, .75], [.023, .078, 505, -12, 1]]
+      : [[0, .056, 880, 24, .74], [.026, .092, 1320, -18, 1]];
     for (const [offset, length, pitch, sweep, level] of notes) {
       const onset = Math.round(offset * rate);
       const count = Math.min(Math.round(length * rate), samples.length - onset);
@@ -70,11 +72,11 @@ const galleryVoices = (() => {
         const tail = (count - 1 - frame) / rate;
         const envelope = Math.min(1, time / .003) * Math.min(1, tail / .010) * Math.exp(-3 * time / length);
         const phase = tau * time * (pitch + .5 * sweep * time / length);
-        const harmonics = Math.sin(phase) + .24 * Math.sin(2 * phase) + .16 * Math.sin(3.01 * phase);
+        const harmonics = Math.sin(phase) + .24 * Math.sin(2 * phase) + (kind === 'back' ? .035 : .16) * Math.sin(3.01 * phase);
         samples[onset + frame] += level * envelope * harmonics;
       }
     }
-    return normalize(samples, .40);
+    return normalize(samples, kind === 'back' ? .22 : .40);
   }
 
   return { loop, cue };

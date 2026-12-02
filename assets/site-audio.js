@@ -112,7 +112,7 @@
     const channel = cueChannel(kind);
     if (!cueAllowed(kind) || context?.state !== 'running') return false;
     const previous = activeCues[channel];
-    if (kind === 'hover' && previous?.kind === 'select') return false;
+    if (kind === 'hover' && (previous?.kind === 'select' || previous?.kind === 'back')) return false;
     const source = context.createBufferSource();
     buffers[kind] ??= buffer(galleryVoices.cue(kind, context.sampleRate));
     source.buffer = buffers[kind];
@@ -178,7 +178,7 @@
         if (context?.state !== 'running') await start();
         const played = playCue(kind);
         mixerStatus.textContent = played ? `Played ${kind} cue.`
-          : context?.state === 'running' ? 'Try again after the select cue.' : 'Enable sound to hear the cue.';
+          : context?.state === 'running' ? 'Try again after the current cue.' : 'Enable sound to hear the cue.';
       }
     });
   }
@@ -186,10 +186,11 @@
   const menuLinks = document.querySelectorAll('.menu a, .title-bar a, .sound-mixer-link a');
   let navigating = false;
   for (const link of menuLinks) {
+    const kind = link.matches('.title-bar a') ? 'back' : 'select';
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
         || link.hasAttribute('download') || (link.target && link.target !== '_self') || link.origin !== location.origin
-        || !cueAllowed('select')) return;
+        || !cueAllowed(kind)) return;
       event.preventDefault();
       if (navigating) return;
       navigating = true;
@@ -205,7 +206,7 @@
       };
       const playThenNavigate = () => {
         if (finished) return;
-        if (playCue('select')) setTimeout(navigate, Math.ceil(buffers.select.duration * 1000) + 12);
+        if (playCue(kind)) setTimeout(navigate, Math.ceil(buffers[kind].duration * 1000) + 12);
         else navigate();
       };
       if (context?.state === 'running') playThenNavigate();
