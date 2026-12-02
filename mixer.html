@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mixer | Lindeman Galleries</title>
+  <link rel="stylesheet" href="assets/metal.css">
+  <script defer src="assets/audio-voices.js"></script>
+  <script defer src="assets/site-audio.js"></script>
+</head>
+<body class="window">
+  <header class="title-bar"><a href="index.html">Lindeman Galleries</a><button type="button" class="audio-toggle" data-audio-toggle hidden>Enable sound</button></header>
+  <main class="page-content">
+    <h1 class="page-heading">Mixer</h1>
+    <section class="site-mixer" aria-label="Site Mixer" data-audio-mixer hidden>
+      <div class="mixer-channel mixer-master">
+        <label id="label-master" for="level-master">Master</label>
+        <input id="level-master" type="range" min="0" max="100" step="1" data-audio-level="master">
+        <output for="level-master" aria-hidden="true"></output>
+        <label class="mixer-mute"><input type="checkbox" data-audio-mute="master" aria-label="Mute master"><span>Mute</span></label>
+      </div>
+      <div class="mixer-channel">
+        <label id="label-background" for="level-background">Background</label>
+        <input id="level-background" type="range" min="0" max="100" step="1" data-audio-level="background">
+        <output for="level-background" aria-hidden="true"></output>
+        <label class="mixer-mute"><input type="checkbox" data-audio-mute="background" aria-label="Mute background"><span>Mute</span></label>
+      </div>
+      <div class="mixer-channel">
+        <label id="label-interface" for="level-interface">Interface</label>
+        <input id="level-interface" type="range" min="0" max="100" step="1" data-audio-level="interface">
+        <output for="level-interface" aria-hidden="true"></output>
+        <label class="mixer-mute"><input type="checkbox" data-audio-mute="interface" aria-label="Mute interface"><span>Mute</span></label>
+      </div>
+      <div class="mixer-channel">
+        <label id="label-scroll" for="level-scroll">Scroll</label>
+        <input id="level-scroll" type="range" min="0" max="100" step="1" data-audio-level="scroll">
+        <output for="level-scroll" aria-hidden="true"></output>
+        <label class="mixer-mute"><input type="checkbox" data-audio-mute="scroll" aria-label="Mute scroll"><span>Mute</span></label>
+      </div>
+      <div class="mixer-tests">
+        <button type="button" class="audio-toggle" data-audio-test="interface">Test interface cue</button>
+        <button type="button" class="audio-toggle" data-audio-test="scroll">Test scroll cue</button>
+      </div>
+      <p class="mixer-status" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>
