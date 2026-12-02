@@ -17,7 +17,7 @@
       const channel = saved?.channels?.[name];
       result.channels[name] = {
         volume: Number.isFinite(channel?.volume) ? Math.max(0, Math.min(1, channel.volume)) : fallback,
-        muted: channel?.muted === true,
+        muted: typeof channel?.muted === 'boolean' ? channel.muted : name === 'master' && !result.enabled,
       };
     }
     return result;
@@ -34,6 +34,10 @@
     try { localStorage.setItem(storageKey, JSON.stringify(preferences)); } catch { /* Keep session controls usable. */ }
   }
 
+  function soundIsActive() {
+    return preferences.enabled && !preferences.channels.master.muted && context?.state === 'running' && !!loop;
+  }
+
   function update() {
     for (const [name, settings] of Object.entries(preferences.channels)) {
       const gain = gains[name]?.gain;
@@ -41,8 +45,10 @@
       const level = !preferences.enabled || settings.muted ? 0 : settings.volume;
       gain.setTargetAtTime(level, context.currentTime, .035);
     }
-    const active = preferences.enabled && !preferences.channels.master.muted && context?.state === 'running' && !!loop;
-    toggle.textContent = active ? 'Mute sound' : 'Enable sound';
+    const active = soundIsActive();
+    toggle.textContent = active ? 'Sound on' : 'Sound muted';
+    toggle.title = active ? 'Mute sound' : 'Enable sound';
+    toggle.setAttribute('aria-label', active ? 'Sound on. Mute sound' : 'Sound muted. Enable sound');
     for (const input of sliders) {
       const level = Math.round(preferences.channels[input.dataset.audioLevel].volume * 100);
       input.value = level;
@@ -109,7 +115,7 @@
   toggle.hidden = false;
   toggle.addEventListener('click', () => {
     if (mixerStatus) mixerStatus.textContent = '';
-    if (toggle.textContent === 'Mute sound') {
+    if (soundIsActive()) {
       preferences.channels.master.muted = true;
     } else {
       preferences.enabled = true;
@@ -135,7 +141,10 @@
     input.addEventListener('change', () => {
       preferences.channels[name].muted = input.checked;
       mixerStatus.textContent = '';
-      if (name === 'master' && !input.checked && preferences.enabled) void start();
+      if (name === 'master' && !input.checked) {
+        preferences.enabled = true;
+        void start();
+      }
       save();
       update();
     });
