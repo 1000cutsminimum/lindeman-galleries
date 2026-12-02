@@ -29,6 +29,7 @@
   let starting = false;
   const gains = {};
   const buffers = {};
+  const activeCues = {};
 
   function save() {
     try { localStorage.setItem(storageKey, JSON.stringify(preferences)); } catch { /* Keep session controls usable. */ }
@@ -107,7 +108,12 @@
     buffers[channel] ??= buffer(galleryVoices.cue(channel, context.sampleRate));
     source.buffer = buffers[channel];
     source.connect(gains[channel]);
-    source.addEventListener('ended', () => source.disconnect(), { once: true });
+    activeCues[channel]?.stop();
+    activeCues[channel] = source;
+    source.addEventListener('ended', () => {
+      if (activeCues[channel] === source) delete activeCues[channel];
+      source.disconnect();
+    }, { once: true });
     source.start();
     return true;
   }

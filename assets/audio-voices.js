@@ -7,6 +7,16 @@ const galleryVoices = (() => {
   };
   const tau = 2 * Math.PI;
 
+  function normalize(samples, targetPeak) {
+    let peak = 0;
+    for (const sample of samples) peak = Math.max(peak, Math.abs(sample));
+    if (peak) {
+      const scale = targetPeak / peak;
+      for (let frame = 0; frame < samples.length; frame++) samples[frame] *= scale;
+    }
+    return samples;
+  }
+
   function loop(page, rate) {
     const duration = 8;
     const samples = new Float32Array(duration * rate);
@@ -20,7 +30,7 @@ const galleryVoices = (() => {
         samples[frame] += swell * (.052 * Math.sin(phase) + .012 * Math.sin(2 * phase + .4 * Math.sin(tau * position)));
       }
     });
-    return samples;
+    return normalize(samples, .36);
   }
 
   function cue(channel, rate) {
@@ -35,7 +45,7 @@ const galleryVoices = (() => {
       const phase = tau * pitch * time * (1 - .24 * position);
       samples[frame] = (scroll ? .2 : .25) * envelope * (Math.sin(phase) + .28 * Math.sin(phase * 2.03));
     }
-    return samples;
+    return normalize(samples, scroll ? .24 : .36);
   }
 
   return { loop, cue };
