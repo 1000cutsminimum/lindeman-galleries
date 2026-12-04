@@ -4,16 +4,27 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sound | Lindeman Galleries</title>
+  <meta name="description" content="Listen to Bernard Lindeman’s music as Rattlegore.">
   <link rel="stylesheet" href="assets/metal.css">
+  <link rel="stylesheet" href="assets/sound.css">
   <script defer src="assets/audio-voices.js?v=4"></script>
   <script defer src="assets/site-audio.js?v=4"></script>
+  <script defer src="assets/sound-room.js"></script>
 </head>
 <body class="window">
   <header class="title-bar"><a href="index.html">Lindeman Galleries</a><button type="button" class="audio-toggle" data-audio-toggle hidden>Enable sound</button></header>
   <main class="page-content">
     <h1 class="page-heading">Sound</h1>
     <div class="section-copy">
-      <p>Recordings will appear here.</p>
+      <section class="recordings" aria-labelledby="rattlegore-title">
+        <h2 id="rattlegore-title">Rattlegore</h2>
+        <p>Recordings by Bernard Lindeman.</p>
+        <details class="sound-player" data-soundcloud-player hidden>
+          <summary>Load SoundCloud player</summary>
+          <div class="sound-player-frame"></div>
+        </details>
+        <p><a href="https://soundcloud.com/adnr-2">Listen on SoundCloud</a></p>
+      </section>
       <p class="sound-mixer-link"><a href="mixer.html">Open Mixer</a></p>
     </div>
   </main>
