@@ -1,0 +1,37 @@
+.sculpture-intro { max-width: 65ch; margin: 1rem 0; padding-inline: var(--module); }
+.sculpture-series { max-width: 82rem; margin: 0 auto clamp(1.4rem, 4vw, 3rem); }
+.sculpture-series > h2 {
+  margin: .65rem 0 var(--module);
+  padding: .2em .5em;
+  font-weight: normal;
+  border: var(--module) solid transparent;
+  border-image: url("pewter/frame-title.svg") 15 / 1 / 0 stretch;
+  background: var(--metal);
+}
+.sculpture-series > p { max-width: 68ch; padding-inline: var(--module); }
+.case-study {
+  margin: 1rem 0;
+  padding: clamp(.5rem, 1.5vw, 1rem);
+  border: var(--module) solid transparent;
+  border-image: url("pewter/frame-routed.svg") 21 / 1 / 0 stretch;
+  background: #e6e2dd;
+}
+.case-study h3 { margin: 0 0 .25rem; }
+.case-study p { max-width: 68ch; margin: 0 0 .7rem; }
+.case-spec { color: #514941; }
+.case-views {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  align-items: stretch;
+  gap: clamp(.35rem, 1.5vw, .85rem);
+}
+.case-views img {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: contain;
+  background: #d9d5d0;
+  border: 1px solid #a2978b;
+}
