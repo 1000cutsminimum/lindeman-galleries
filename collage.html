@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Collage | Lindeman Galleries</title>
   <link rel="stylesheet" href="assets/metal.css">
+  <link rel="stylesheet" href="assets/collage.css">
+  <script defer src="assets/collage.js"></script>
   <script defer src="assets/audio-voices.js?v=4"></script>
   <script defer src="assets/site-audio.js?v=4"></script>
 </head>
@@ -12,42 +14,369 @@
   <header class="title-bar"><a href="index.html">Lindeman Galleries</a><button type="button" class="audio-toggle" data-audio-toggle hidden>Enable sound</button></header>
   <main class="page-content">
     <h1 class="page-heading">Collage</h1>
+    <p class="collage-intro">Analogue collages by Bernard Lindeman, in chronological order.</p>
     <div class="collage">
-      <div class="work-list" role="group" aria-labelledby="works-label">
-        <h2 id="works-label">Works</h2>
+      <aside class="work-list" aria-labelledby="works-label">
+        <h2 id="works-label">Works, 2020–2024</h2>
         <div class="work-strip">
-          <!-- Replace each thumbnail placeholder with an img using class="work-thumb"
-               and alt="". The visible title is the control's accessible name. -->
-          <label><input type="radio" name="work" id="warm-field" aria-controls="preview-warm-field" checked><span class="work-thumb" aria-hidden="true"></span><span>Warm Field</span></label>
-          <label><input type="radio" name="work" id="low-tide" aria-controls="preview-low-tide"><span class="work-thumb" aria-hidden="true"></span><span>Low Tide</span></label>
-          <label><input type="radio" name="work" id="quiet-form" aria-controls="preview-quiet-form"><span class="work-thumb" aria-hidden="true"></span><span>Quiet Form</span></label>
+          <div class="work-year" role="group" aria-label="2020">
+            <h3>2020</h3>
+            <label><input type="radio" name="work" aria-controls="skyward-reaching-vines" checked><img class="work-thumb" src="assets/collage/fcb8de08cbfe45c382efa670d3d40b1d-192.webp" alt="" loading="lazy" decoding="async"><span>Skyward Reaching Vines</span></label>
+            <label><input type="radio" name="work" aria-controls="hvn-s-gate"><img class="work-thumb" src="assets/collage/37824cc064e2419485041d0bc2bc8182-192.webp" alt="" loading="lazy" decoding="async"><span>Hvn&#x27;s Gate</span></label>
+          </div>
+          <div class="work-year" role="group" aria-label="2021">
+            <h3>2021</h3>
+            <label><input type="radio" name="work" aria-controls="qdc"><img class="work-thumb" src="assets/collage/3e7e791e6dae4a5abee75367ee831437-192.webp" alt="" loading="lazy" decoding="async"><span>QDC</span></label>
+            <label><input type="radio" name="work" aria-controls="collision"><img class="work-thumb" src="assets/collage/14e83a4678454829a31d685c63edb3dd-192.webp" alt="" loading="lazy" decoding="async"><span>Collision</span></label>
+            <label><input type="radio" name="work" aria-controls="hrzn"><img class="work-thumb" src="assets/collage/eec8c219e676434cbbe9dc2c12f6b9cb-192.webp" alt="" loading="lazy" decoding="async"><span>Hrzn</span></label>
+            <label><input type="radio" name="work" aria-controls="homogeneous-1"><img class="work-thumb" src="assets/collage/e4468130aa8841028bf0e050d7f04aea-192.webp" alt="" loading="lazy" decoding="async"><span>Homogeneous <span class="same-title">(1/2)</span></span></label>
+            <label><input type="radio" name="work" aria-controls="homogeneous-2"><img class="work-thumb" src="assets/collage/26b5cfa95d534958bc51440e2c494e45-192.webp" alt="" loading="lazy" decoding="async"><span>Homogeneous <span class="same-title">(2/2)</span></span></label>
+          </div>
+          <div class="work-year" role="group" aria-label="2022">
+            <h3>2022</h3>
+            <label><input type="radio" name="work" aria-controls="drk-1"><img class="work-thumb" src="assets/collage/8716a977e839423bbecf056e1ea2b2ed-192.webp" alt="" loading="lazy" decoding="async"><span>Drk 1</span></label>
+            <label><input type="radio" name="work" aria-controls="sky-tile"><img class="work-thumb" src="assets/collage/61b2d8da4abe40d4813535b270abab6a-192.webp" alt="" loading="lazy" decoding="async"><span>Sky Tile</span></label>
+            <label><input type="radio" name="work" aria-controls="life-bolt"><img class="work-thumb" src="assets/collage/8a51887c98f84ba081081218534a95c5-192.webp" alt="" loading="lazy" decoding="async"><span>Life Bolt</span></label>
+          </div>
+          <div class="work-year" role="group" aria-label="2023">
+            <h3>2023</h3>
+            <label><input type="radio" name="work" aria-controls="anumeria"><img class="work-thumb" src="assets/collage/94a0077b99214659a92283104a5c2b28-192.webp" alt="" loading="lazy" decoding="async"><span>Anumeria</span></label>
+            <label><input type="radio" name="work" aria-controls="field-of-flowers"><img class="work-thumb" src="assets/collage/5ec2f4736c744e7aa7bb8174cc0be6ac-192.webp" alt="" loading="lazy" decoding="async"><span>Field of Flowers</span></label>
+            <label><input type="radio" name="work" aria-controls="patttern"><img class="work-thumb" src="assets/collage/bc645afc093843e6916ec5fd95cabc50-192.webp" alt="" loading="lazy" decoding="async"><span>Patttern</span></label>
+            <label><input type="radio" name="work" aria-controls="trplcrwn"><img class="work-thumb" src="assets/collage/b59b529e183d4d32b13f4bfa5d1def78-192.webp" alt="" loading="lazy" decoding="async"><span>TrplCrWn</span></label>
+            <label><input type="radio" name="work" aria-controls="shatter"><img class="work-thumb" src="assets/collage/1c098f5ad64646b1ada623992f0c4019-192.webp" alt="" loading="lazy" decoding="async"><span>Shatter</span></label>
+            <label><input type="radio" name="work" aria-controls="glyph"><img class="work-thumb" src="assets/collage/f41633bb9e0c4ee1859049af4582ef42-192.webp" alt="" loading="lazy" decoding="async"><span>Glyph</span></label>
+            <label><input type="radio" name="work" aria-controls="six-skulls-m-p"><img class="work-thumb" src="assets/collage/dcae9249856e4552be821f31357fb901-192.webp" alt="" loading="lazy" decoding="async"><span>Six Skulls M.P.</span></label>
+            <label><input type="radio" name="work" aria-controls="six-skulls-rwb"><img class="work-thumb" src="assets/collage/8d47aad65f8c47db87d0a93ab13d3ac4-192.webp" alt="" loading="lazy" decoding="async"><span>Six Skulls RWB</span></label>
+            <label><input type="radio" name="work" aria-controls="swans-together-forever"><img class="work-thumb" src="assets/collage/cd99e269546e4ba989ccbf994649a7e1-192.webp" alt="" loading="lazy" decoding="async"><span>Swans Together Forever</span></label>
+            <label><input type="radio" name="work" aria-controls="flower-spider"><img class="work-thumb" src="assets/collage/21a56878d45a469eb477056b95c8a43b-192.webp" alt="" loading="lazy" decoding="async"><span>Flower Spider</span></label>
+            <label><input type="radio" name="work" aria-controls="frank-ate-the-world"><img class="work-thumb" src="assets/collage/39b3cfd8108b4e38b38a35efc7bb1b38-192.webp" alt="" loading="lazy" decoding="async"><span>Frank Ate The World</span></label>
+            <label><input type="radio" name="work" aria-controls="there-is-no-orientation"><img class="work-thumb" src="assets/collage/dc69038cfe6b4c158351186c53128384-192.webp" alt="" loading="lazy" decoding="async"><span>There is no orientation</span></label>
+            <label><input type="radio" name="work" aria-controls="sun-rise"><img class="work-thumb" src="assets/collage/5ffc1e9c148a4ba89218f0db6136f220-192.webp" alt="" loading="lazy" decoding="async"><span>Sun Rise</span></label>
+            <label><input type="radio" name="work" aria-controls="blue-orbit"><img class="work-thumb" src="assets/collage/b1e591991ec5458cb9e6baeee5e2fec3-192.webp" alt="" loading="lazy" decoding="async"><span>Blue Orbit</span></label>
+            <label><input type="radio" name="work" aria-controls="phaze-codon"><img class="work-thumb" src="assets/collage/73c650a7fdc34009a9c75370e7c73237-192.webp" alt="" loading="lazy" decoding="async"><span>Phaze Codon</span></label>
+            <label><input type="radio" name="work" aria-controls="five-star-garbis"><img class="work-thumb" src="assets/collage/6a32316b7102429d9555f3f26ba4484e-192.webp" alt="" loading="lazy" decoding="async"><span>Five Star Garbis</span></label>
+            <label><input type="radio" name="work" aria-controls="gamma-fiz"><img class="work-thumb" src="assets/collage/8d49463a6baf43f092a433679375446e-192.webp" alt="" loading="lazy" decoding="async"><span>Gamma Fiz</span></label>
+            <label><input type="radio" name="work" aria-controls="emerald-links"><img class="work-thumb" src="assets/collage/49eab7f7b18444d1b1747049b7ca090b-192.webp" alt="" loading="lazy" decoding="async"><span>Emerald Links</span></label>
+          </div>
+          <div class="work-year" role="group" aria-label="2024">
+            <h3>2024</h3>
+            <label><input type="radio" name="work" aria-controls="divisor"><img class="work-thumb" src="assets/collage/e459b32c604f49779fbaf0135fe2f416-192.webp" alt="" loading="lazy" decoding="async"><span>Divisor</span></label>
+            <label><input type="radio" name="work" aria-controls="sky-bot"><img class="work-thumb" src="assets/collage/19c90c2af7d34fe58cfc939fbba66ab2-192.webp" alt="" loading="lazy" decoding="async"><span>Sky Bot</span></label>
+            <label><input type="radio" name="work" aria-controls="void"><img class="work-thumb" src="assets/collage/d993d7dc077343d295c7baa78dfd56bc-192.webp" alt="" loading="lazy" decoding="async"><span>Void</span></label>
+            <label><input type="radio" name="work" aria-controls="es1"><img class="work-thumb" src="assets/collage/21b03e542ffe4cbd9c65ee2c84e44ec7-192.webp" alt="" loading="lazy" decoding="async"><span>ES1</span></label>
+            <label><input type="radio" name="work" aria-controls="phenix-downed"><img class="work-thumb" src="assets/collage/ea6c10acbea84f96908eec3d4a961432-192.webp" alt="" loading="lazy" decoding="async"><span>Phenix Downed</span></label>
+            <label><input type="radio" name="work" aria-controls="log-edt-3"><img class="work-thumb" src="assets/collage/808a8e0e09cb451fbfa690eef615beb1-192.webp" alt="" loading="lazy" decoding="async"><span>Log. Edt. 3</span></label>
+            <label><input type="radio" name="work" aria-controls="menu"><img class="work-thumb" src="assets/collage/15a32fd6e0a6435bb3bbfb2679adc9cb-192.webp" alt="" loading="lazy" decoding="async"><span>Menu</span></label>
+            <label><input type="radio" name="work" aria-controls="floral-patterns"><img class="work-thumb" src="assets/collage/849f0237a2724fc98add7b06da6e050a-192.webp" alt="" loading="lazy" decoding="async"><span>Floral Patterns</span></label>
+            <label><input type="radio" name="work" aria-controls="twins"><img class="work-thumb" src="assets/collage/47f23c1c41584bb0b26610134a5a362b-192.webp" alt="" loading="lazy" decoding="async"><span>Twins</span></label>
+            <label><input type="radio" name="work" aria-controls="platforms"><img class="work-thumb" src="assets/collage/822f8f098c304223b33df24680053278-192.webp" alt="" loading="lazy" decoding="async"><span>Platforms</span></label>
+          </div>
         </div>
-      </div>
-      <div class="work-preview" aria-live="polite">
-        <!-- Replace each opening's placeholder text with an image pointing
-             to a web-sized copy, with descriptive alt text. -->
-        <figure id="preview-warm-field">
-          <div class="work-art">Artwork placeholder</div>
+      </aside>
+      <div class="work-preview">
+        <figure id="skyward-reaching-vines">
+          <div class="work-art"><img src="assets/collage/fcb8de08cbfe45c382efa670d3d40b1d-640.webp" srcset="assets/collage/fcb8de08cbfe45c382efa670d3d40b1d-640.webp 474w, assets/collage/fcb8de08cbfe45c382efa670d3d40b1d-1200.webp 888w" sizes="(max-width: 42rem) 90vw, 65vw" width="888" height="1200" alt="Analogue collage: Skyward Reaching Vines" fetchpriority="high" decoding="async"></div>
           <figcaption><dl class="work-details">
-            <div><dt>Name</dt><dd>Warm Field</dd></div>
-            <div><dt>Dimensions</dt><dd>Not supplied</dd></div>
-            <div><dt>Year</dt><dd>Not supplied</dd></div>
+            <div><dt>Work</dt><dd>Skyward Reaching Vines</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2020">2020</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
           </dl></figcaption>
         </figure>
-        <figure id="preview-low-tide">
-          <div class="work-art">Artwork placeholder</div>
+        <figure id="hvn-s-gate">
+          <div class="work-art"><img src="assets/collage/37824cc064e2419485041d0bc2bc8182-640.webp" srcset="assets/collage/37824cc064e2419485041d0bc2bc8182-640.webp 474w, assets/collage/37824cc064e2419485041d0bc2bc8182-1200.webp 889w" sizes="(max-width: 42rem) 90vw, 65vw" width="889" height="1200" alt="Analogue collage: Hvn&#x27;s Gate" loading="lazy" decoding="async"></div>
           <figcaption><dl class="work-details">
-            <div><dt>Name</dt><dd>Low Tide</dd></div>
-            <div><dt>Dimensions</dt><dd>Not supplied</dd></div>
-            <div><dt>Year</dt><dd>Not supplied</dd></div>
+            <div><dt>Work</dt><dd>Hvn&#x27;s Gate</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2020">2020</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
           </dl></figcaption>
         </figure>
-        <figure id="preview-quiet-form">
-          <div class="work-art">Artwork placeholder</div>
+        <figure id="qdc">
+          <div class="work-art"><img src="assets/collage/3e7e791e6dae4a5abee75367ee831437-640.webp" srcset="assets/collage/3e7e791e6dae4a5abee75367ee831437-640.webp 495w, assets/collage/3e7e791e6dae4a5abee75367ee831437-1200.webp 927w" sizes="(max-width: 42rem) 90vw, 65vw" width="927" height="1200" alt="Analogue collage: QDC" loading="lazy" decoding="async"></div>
           <figcaption><dl class="work-details">
-            <div><dt>Name</dt><dd>Quiet Form</dd></div>
-            <div><dt>Dimensions</dt><dd>Not supplied</dd></div>
-            <div><dt>Year</dt><dd>Not supplied</dd></div>
+            <div><dt>Work</dt><dd>QDC</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2021">2021</time></dd></div>
+            <div><dt>Dimensions</dt><dd>8.5 × 11 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="collision">
+          <div class="work-art"><img src="assets/collage/14e83a4678454829a31d685c63edb3dd-640.webp" srcset="assets/collage/14e83a4678454829a31d685c63edb3dd-640.webp 495w, assets/collage/14e83a4678454829a31d685c63edb3dd-1200.webp 927w" sizes="(max-width: 42rem) 90vw, 65vw" width="927" height="1200" alt="Analogue collage: Collision" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Collision</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2021">2021</time></dd></div>
+            <div><dt>Dimensions</dt><dd>8.5 × 11 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="hrzn">
+          <div class="work-art"><img src="assets/collage/eec8c219e676434cbbe9dc2c12f6b9cb-640.webp" srcset="assets/collage/eec8c219e676434cbbe9dc2c12f6b9cb-640.webp 492w, assets/collage/eec8c219e676434cbbe9dc2c12f6b9cb-1200.webp 922w" sizes="(max-width: 42rem) 90vw, 65vw" width="922" height="1200" alt="Analogue collage: Hrzn" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Hrzn</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2021">2021</time></dd></div>
+            <div><dt>Dimensions</dt><dd>8.5 × 11 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="homogeneous-1">
+          <div class="work-art"><img src="assets/collage/e4468130aa8841028bf0e050d7f04aea-640.webp" srcset="assets/collage/e4468130aa8841028bf0e050d7f04aea-640.webp 480w, assets/collage/e4468130aa8841028bf0e050d7f04aea-1200.webp 900w" sizes="(max-width: 42rem) 90vw, 65vw" width="900" height="1200" alt="Analogue collage: Homogeneous (1 of 2 works with this title)" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Homogeneous</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2021">2021</time></dd></div>
+            <div><dt>Dimensions</dt><dd>8 × 10 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="homogeneous-2">
+          <div class="work-art"><img src="assets/collage/26b5cfa95d534958bc51440e2c494e45-640.webp" srcset="assets/collage/26b5cfa95d534958bc51440e2c494e45-640.webp 503w, assets/collage/26b5cfa95d534958bc51440e2c494e45-1200.webp 943w" sizes="(max-width: 42rem) 90vw, 65vw" width="943" height="1200" alt="Analogue collage: Homogeneous (2 of 2 works with this title)" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Homogeneous</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2021">2021</time></dd></div>
+            <div><dt>Dimensions</dt><dd>8 × 10 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="drk-1">
+          <div class="work-art"><img src="assets/collage/8716a977e839423bbecf056e1ea2b2ed-640.webp" srcset="assets/collage/8716a977e839423bbecf056e1ea2b2ed-640.webp 494w, assets/collage/8716a977e839423bbecf056e1ea2b2ed-1200.webp 927w" sizes="(max-width: 42rem) 90vw, 65vw" width="927" height="1200" alt="Analogue collage: Drk 1" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Drk 1</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2022">2022</time></dd></div>
+            <div><dt>Dimensions</dt><dd>8.5 × 11 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="sky-tile">
+          <div class="work-art"><img src="assets/collage/61b2d8da4abe40d4813535b270abab6a-640.webp" srcset="assets/collage/61b2d8da4abe40d4813535b270abab6a-640.webp 456w, assets/collage/61b2d8da4abe40d4813535b270abab6a-1200.webp 855w" sizes="(max-width: 42rem) 90vw, 65vw" width="855" height="1200" alt="Analogue collage: Sky Tile" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Sky Tile</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2022">2022</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="life-bolt">
+          <div class="work-art"><img src="assets/collage/8a51887c98f84ba081081218534a95c5-640.webp" srcset="assets/collage/8a51887c98f84ba081081218534a95c5-640.webp 453w, assets/collage/8a51887c98f84ba081081218534a95c5-1200.webp 850w" sizes="(max-width: 42rem) 90vw, 65vw" width="850" height="1200" alt="Analogue collage: Life Bolt" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Life Bolt</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2022">2022</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="anumeria">
+          <div class="work-art"><img src="assets/collage/94a0077b99214659a92283104a5c2b28-640.webp" srcset="assets/collage/94a0077b99214659a92283104a5c2b28-640.webp 640w, assets/collage/94a0077b99214659a92283104a5c2b28-1200.webp 1200w" sizes="(max-width: 42rem) 90vw, 65vw" width="1200" height="998" alt="Analogue collage: Anumeria" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Anumeria</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>11 × 14 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="field-of-flowers">
+          <div class="work-art"><img src="assets/collage/5ec2f4736c744e7aa7bb8174cc0be6ac-640.webp" srcset="assets/collage/5ec2f4736c744e7aa7bb8174cc0be6ac-640.webp 477w, assets/collage/5ec2f4736c744e7aa7bb8174cc0be6ac-1200.webp 894w" sizes="(max-width: 42rem) 90vw, 65vw" width="894" height="1200" alt="Analogue collage: Field of Flowers" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Field of Flowers</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>6 × 8 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="patttern">
+          <div class="work-art"><img src="assets/collage/bc645afc093843e6916ec5fd95cabc50-640.webp" srcset="assets/collage/bc645afc093843e6916ec5fd95cabc50-640.webp 452w, assets/collage/bc645afc093843e6916ec5fd95cabc50-1200.webp 847w" sizes="(max-width: 42rem) 90vw, 65vw" width="847" height="1200" alt="Analogue collage: Patttern" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Patttern</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="trplcrwn">
+          <div class="work-art"><img src="assets/collage/b59b529e183d4d32b13f4bfa5d1def78-640.webp" srcset="assets/collage/b59b529e183d4d32b13f4bfa5d1def78-640.webp 451w, assets/collage/b59b529e183d4d32b13f4bfa5d1def78-1200.webp 845w" sizes="(max-width: 42rem) 90vw, 65vw" width="845" height="1200" alt="Analogue collage: TrplCrWn" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>TrplCrWn</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="shatter">
+          <div class="work-art"><img src="assets/collage/1c098f5ad64646b1ada623992f0c4019-640.webp" srcset="assets/collage/1c098f5ad64646b1ada623992f0c4019-640.webp 489w, assets/collage/1c098f5ad64646b1ada623992f0c4019-1200.webp 918w" sizes="(max-width: 42rem) 90vw, 65vw" width="918" height="1200" alt="Analogue collage: Shatter" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Shatter</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>8.5 × 11 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="glyph">
+          <div class="work-art"><img src="assets/collage/f41633bb9e0c4ee1859049af4582ef42-640.webp" srcset="assets/collage/f41633bb9e0c4ee1859049af4582ef42-640.webp 421w, assets/collage/f41633bb9e0c4ee1859049af4582ef42-1200.webp 789w" sizes="(max-width: 42rem) 90vw, 65vw" width="789" height="1200" alt="Analogue collage: Glyph" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Glyph</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>4 × 6 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="six-skulls-m-p">
+          <div class="work-art"><img src="assets/collage/dcae9249856e4552be821f31357fb901-640.webp" srcset="assets/collage/dcae9249856e4552be821f31357fb901-640.webp 421w, assets/collage/dcae9249856e4552be821f31357fb901-1200.webp 787w" sizes="(max-width: 42rem) 90vw, 65vw" width="787" height="1195" alt="Analogue collage: Six Skulls M.P." loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Six Skulls M.P.</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>4 × 6 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="six-skulls-rwb">
+          <div class="work-art"><img src="assets/collage/8d47aad65f8c47db87d0a93ab13d3ac4-640.webp" srcset="assets/collage/8d47aad65f8c47db87d0a93ab13d3ac4-640.webp 425w, assets/collage/8d47aad65f8c47db87d0a93ab13d3ac4-1200.webp 796w" sizes="(max-width: 42rem) 90vw, 65vw" width="796" height="1200" alt="Analogue collage: Six Skulls RWB" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Six Skulls RWB</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>4 × 6 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="swans-together-forever">
+          <div class="work-art"><img src="assets/collage/cd99e269546e4ba989ccbf994649a7e1-640.webp" srcset="assets/collage/cd99e269546e4ba989ccbf994649a7e1-640.webp 426w, assets/collage/cd99e269546e4ba989ccbf994649a7e1-1200.webp 798w" sizes="(max-width: 42rem) 90vw, 65vw" width="798" height="1200" alt="Analogue collage: Swans Together Forever" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Swans Together Forever</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>4 × 6 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="flower-spider">
+          <div class="work-art"><img src="assets/collage/21a56878d45a469eb477056b95c8a43b-640.webp" srcset="assets/collage/21a56878d45a469eb477056b95c8a43b-640.webp 422w, assets/collage/21a56878d45a469eb477056b95c8a43b-1200.webp 791w" sizes="(max-width: 42rem) 90vw, 65vw" width="791" height="1200" alt="Analogue collage: Flower Spider" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Flower Spider</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>4 × 6 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="frank-ate-the-world">
+          <div class="work-art"><img src="assets/collage/39b3cfd8108b4e38b38a35efc7bb1b38-640.webp" srcset="assets/collage/39b3cfd8108b4e38b38a35efc7bb1b38-640.webp 457w, assets/collage/39b3cfd8108b4e38b38a35efc7bb1b38-1200.webp 858w" sizes="(max-width: 42rem) 90vw, 65vw" width="858" height="1200" alt="Analogue collage: Frank Ate The World" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Frank Ate The World</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="there-is-no-orientation">
+          <div class="work-art"><img src="assets/collage/dc69038cfe6b4c158351186c53128384-640.webp" srcset="assets/collage/dc69038cfe6b4c158351186c53128384-640.webp 549w, assets/collage/dc69038cfe6b4c158351186c53128384-1200.webp 1029w" sizes="(max-width: 42rem) 90vw, 65vw" width="1029" height="1200" alt="Analogue collage: There is no orientation" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>There is no orientation</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>6 × 8 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="sun-rise">
+          <div class="work-art"><img src="assets/collage/5ffc1e9c148a4ba89218f0db6136f220-640.webp" srcset="assets/collage/5ffc1e9c148a4ba89218f0db6136f220-640.webp 456w, assets/collage/5ffc1e9c148a4ba89218f0db6136f220-1200.webp 854w" sizes="(max-width: 42rem) 90vw, 65vw" width="854" height="1200" alt="Analogue collage: Sun Rise" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Sun Rise</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="blue-orbit">
+          <div class="work-art"><img src="assets/collage/b1e591991ec5458cb9e6baeee5e2fec3-640.webp" srcset="assets/collage/b1e591991ec5458cb9e6baeee5e2fec3-640.webp 455w, assets/collage/b1e591991ec5458cb9e6baeee5e2fec3-1200.webp 853w" sizes="(max-width: 42rem) 90vw, 65vw" width="853" height="1200" alt="Analogue collage: Blue Orbit" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Blue Orbit</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="phaze-codon">
+          <div class="work-art"><img src="assets/collage/73c650a7fdc34009a9c75370e7c73237-640.webp" srcset="assets/collage/73c650a7fdc34009a9c75370e7c73237-640.webp 451w, assets/collage/73c650a7fdc34009a9c75370e7c73237-1200.webp 846w" sizes="(max-width: 42rem) 90vw, 65vw" width="846" height="1200" alt="Analogue collage: Phaze Codon" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Phaze Codon</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="five-star-garbis">
+          <div class="work-art"><img src="assets/collage/6a32316b7102429d9555f3f26ba4484e-640.webp" srcset="assets/collage/6a32316b7102429d9555f3f26ba4484e-640.webp 459w, assets/collage/6a32316b7102429d9555f3f26ba4484e-1200.webp 860w" sizes="(max-width: 42rem) 90vw, 65vw" width="860" height="1200" alt="Analogue collage: Five Star Garbis" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Five Star Garbis</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>4 × 6 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="gamma-fiz">
+          <div class="work-art"><img src="assets/collage/8d49463a6baf43f092a433679375446e-640.webp" srcset="assets/collage/8d49463a6baf43f092a433679375446e-640.webp 459w, assets/collage/8d49463a6baf43f092a433679375446e-1200.webp 861w" sizes="(max-width: 42rem) 90vw, 65vw" width="861" height="1200" alt="Analogue collage: Gamma Fiz" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Gamma Fiz</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="emerald-links">
+          <div class="work-art"><img src="assets/collage/49eab7f7b18444d1b1747049b7ca090b-640.webp" srcset="assets/collage/49eab7f7b18444d1b1747049b7ca090b-640.webp 456w, assets/collage/49eab7f7b18444d1b1747049b7ca090b-1200.webp 856w" sizes="(max-width: 42rem) 90vw, 65vw" width="856" height="1200" alt="Analogue collage: Emerald Links" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Emerald Links</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2023">2023</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="divisor">
+          <div class="work-art"><img src="assets/collage/e459b32c604f49779fbaf0135fe2f416-640.webp" srcset="assets/collage/e459b32c604f49779fbaf0135fe2f416-640.webp 634w, assets/collage/e459b32c604f49779fbaf0135fe2f416-1200.webp 1189w" sizes="(max-width: 42rem) 90vw, 65vw" width="1189" height="1200" alt="Analogue collage: Divisor" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Divisor</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2024">2024</time></dd></div>
+            <div><dt>Dimensions</dt><dd>7.5 × 7.75 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="sky-bot">
+          <div class="work-art"><img src="assets/collage/19c90c2af7d34fe58cfc939fbba66ab2-640.webp" srcset="assets/collage/19c90c2af7d34fe58cfc939fbba66ab2-640.webp 463w, assets/collage/19c90c2af7d34fe58cfc939fbba66ab2-1200.webp 868w" sizes="(max-width: 42rem) 90vw, 65vw" width="868" height="1200" alt="Analogue collage: Sky Bot" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Sky Bot</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2024">2024</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="void">
+          <div class="work-art"><img src="assets/collage/d993d7dc077343d295c7baa78dfd56bc-640.webp" srcset="assets/collage/d993d7dc077343d295c7baa78dfd56bc-640.webp 461w, assets/collage/d993d7dc077343d295c7baa78dfd56bc-1200.webp 863w" sizes="(max-width: 42rem) 90vw, 65vw" width="863" height="1200" alt="Analogue collage: Void" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Void</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2024">2024</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="es1">
+          <div class="work-art"><img src="assets/collage/21b03e542ffe4cbd9c65ee2c84e44ec7-640.webp" srcset="assets/collage/21b03e542ffe4cbd9c65ee2c84e44ec7-640.webp 428w, assets/collage/21b03e542ffe4cbd9c65ee2c84e44ec7-1200.webp 803w" sizes="(max-width: 42rem) 90vw, 65vw" width="803" height="1200" alt="Analogue collage: ES1" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>ES1</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2024">2024</time></dd></div>
+            <div><dt>Dimensions</dt><dd>4 × 6 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="phenix-downed">
+          <div class="work-art"><img src="assets/collage/ea6c10acbea84f96908eec3d4a961432-640.webp" srcset="assets/collage/ea6c10acbea84f96908eec3d4a961432-640.webp 640w, assets/collage/ea6c10acbea84f96908eec3d4a961432-1200.webp 1200w" sizes="(max-width: 42rem) 90vw, 65vw" width="1200" height="858" alt="Analogue collage: Phenix Downed" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Phenix Downed</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2024">2024</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="log-edt-3">
+          <div class="work-art"><img src="assets/collage/808a8e0e09cb451fbfa690eef615beb1-640.webp" srcset="assets/collage/808a8e0e09cb451fbfa690eef615beb1-640.webp 640w, assets/collage/808a8e0e09cb451fbfa690eef615beb1-1200.webp 1200w" sizes="(max-width: 42rem) 90vw, 65vw" width="1200" height="869" alt="Analogue collage: Log. Edt. 3" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Log. Edt. 3</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2024">2024</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="menu">
+          <div class="work-art"><img src="assets/collage/15a32fd6e0a6435bb3bbfb2679adc9cb-640.webp" srcset="assets/collage/15a32fd6e0a6435bb3bbfb2679adc9cb-640.webp 461w, assets/collage/15a32fd6e0a6435bb3bbfb2679adc9cb-1200.webp 864w" sizes="(max-width: 42rem) 90vw, 65vw" width="864" height="1200" alt="Analogue collage: Menu" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Menu</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2024">2024</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="floral-patterns">
+          <div class="work-art"><img src="assets/collage/849f0237a2724fc98add7b06da6e050a-640.webp" srcset="assets/collage/849f0237a2724fc98add7b06da6e050a-640.webp 640w, assets/collage/849f0237a2724fc98add7b06da6e050a-1200.webp 1200w" sizes="(max-width: 42rem) 90vw, 65vw" width="1200" height="869" alt="Analogue collage: Floral Patterns" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Floral Patterns</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2024">2024</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="twins">
+          <div class="work-art"><img src="assets/collage/47f23c1c41584bb0b26610134a5a362b-640.webp" srcset="assets/collage/47f23c1c41584bb0b26610134a5a362b-640.webp 426w, assets/collage/47f23c1c41584bb0b26610134a5a362b-1200.webp 798w" sizes="(max-width: 42rem) 90vw, 65vw" width="798" height="1200" alt="Analogue collage: Twins" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Twins</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2024">2024</time></dd></div>
+            <div><dt>Dimensions</dt><dd>4 × 6 in</dd></div>
+          </dl></figcaption>
+        </figure>
+        <figure id="platforms">
+          <div class="work-art"><img src="assets/collage/822f8f098c304223b33df24680053278-640.webp" srcset="assets/collage/822f8f098c304223b33df24680053278-640.webp 640w, assets/collage/822f8f098c304223b33df24680053278-1200.webp 1200w" sizes="(max-width: 42rem) 90vw, 65vw" width="1200" height="859" alt="Analogue collage: Platforms" loading="lazy" decoding="async"></div>
+          <figcaption><dl class="work-details">
+            <div><dt>Work</dt><dd>Platforms</dd></div>
+            <div><dt>Year</dt><dd><time datetime="2024">2024</time></dd></div>
+            <div><dt>Dimensions</dt><dd>5 × 7 in</dd></div>
           </dl></figcaption>
         </figure>
       </div>

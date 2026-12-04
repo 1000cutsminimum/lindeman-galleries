@@ -1,0 +1,40 @@
+.collage-intro {
+  margin: -.35rem 0 1rem;
+  padding-inline: var(--module);
+}
+.collage:not(.is-interactive) { grid-template-columns: minmax(0, 1fr); grid-template-areas: "preview"; }
+.collage:not(.is-interactive) .work-list { display: none; }
+.collage .work-list .work-thumb {
+  object-fit: contain;
+  background: #e6e2dd;
+}
+.work-year h3 {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin: 0 0 .2rem;
+  padding: .2em .4em;
+  color: #403b34;
+  background: #ded9d1;
+  font-size: .83rem;
+  font-weight: normal;
+  text-align: center;
+}
+.same-title { font-size: .8em; }
+.collage .work-preview figure { display: block; }
+.collage .work-art {
+  box-sizing: border-box;
+  aspect-ratio: auto;
+  min-inline-size: 0;
+  height: clamp(13rem, 65svh, 46rem);
+  max-block-size: none;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.collage .work-art > img { display: block; }
+@media (min-width: 42.0001rem) {
+  .collage.is-interactive .work-preview figure:not(.is-current) { display: none; }
+  .collage:not(.is-interactive) .work-preview figure + figure { margin-top: calc(3 * var(--module)); }
+}
+@media (max-width: 42rem) {
+  .collage .work-art { height: min(73svh, 115vw); }
+}
