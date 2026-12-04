@@ -214,7 +214,7 @@
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
         || link.hasAttribute('download') || (link.target && link.target !== '_self') || link.origin !== location.origin
-        || !cueAllowed(kind)) return;
+        || !preferences.enabled || preferences.channels.master.muted) return;
       event.preventDefault();
       if (navigating) return;
       navigating = true;
@@ -233,7 +233,8 @@
         if (playCue(kind)) setTimeout(navigate, Math.ceil(buffers[kind].duration * 1000) + 12);
         else navigate();
       };
-      if (context?.state === 'running') playThenNavigate();
+      if (!cueAllowed(kind)) navigate();
+      else if (context?.state === 'running') playThenNavigate();
       else {
         // A browser that suspended audio after navigation may resume on this click.
         fallback = setTimeout(navigate, 225);
