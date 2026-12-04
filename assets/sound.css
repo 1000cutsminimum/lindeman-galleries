@@ -1,0 +1,19 @@
+.recordings { width: min(100%, 42rem); margin-inline: auto; }
+.recordings h2 { margin-block: 0 .4rem; }
+.sound-player { margin-block: 1rem; }
+.sound-player summary {
+  width: fit-content;
+  min-height: 2.75rem;
+  padding: .55rem .75rem;
+  border: 1px solid currentColor;
+  cursor: pointer;
+}
+.sound-player summary:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.sound-player-frame iframe {
+  display: block;
+  width: 100%;
+  height: 390px;
+  border: 0;
+  margin-block-start: .75rem;
+}
+@media (max-width: 440px) { .sound-player-frame iframe { height: 340px; } }
