@@ -1,4 +1,5 @@
 (() => {
+  function init() {
   const player = document.querySelector('[data-soundcloud-player]');
   if (!player) return;
   const slot = player.querySelector('.sound-player-frame');
@@ -17,4 +18,7 @@
     slot.append(frame);
   });
   player.hidden = false;
+  }
+  document.addEventListener('gallery:page', init);
+  init();
 })();

@@ -1,28 +1,33 @@
 (() => {
-  const toggle = document.querySelector('[data-audio-toggle]');
+  let toggle, sliders, mutes, mixerStatus, pageAbort;
   const AudioContext = window.AudioContext ?? window.webkitAudioContext;
-  if (!toggle || !AudioContext) return;
+  if (!AudioContext || !document.querySelector('[data-audio-toggle]')) return;
 
   const storageKey = 'lindeman-galleries-audio-v1';
-  const sliders = document.querySelectorAll('[data-audio-level]');
-  const mutes = document.querySelectorAll('[data-audio-mute]');
-  const mixerStatus = document.querySelector('.mixer-status');
+  const visitKey = 'lindeman-galleries-audio-visit';
   const defaults = { master: .65, background: .32, interface: .42, scroll: .28 };
-  const page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
+  const pageName = () => location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
+  const continuation = ['reload', 'back_forward'].includes(performance.getEntriesByType('navigation')[0]?.type)
+    || (document.referrer && new URL(document.referrer).origin === location.origin);
   function readPreferences() {
     let saved;
     try { saved = JSON.parse(localStorage.getItem(storageKey)); } catch { /* Storage is optional. */ }
-    const result = { enabled: saved?.enabled === true, channels: {} };
+    let visit;
+    if (continuation) {
+      try { visit = JSON.parse(sessionStorage.getItem(visitKey)); } catch { /* Storage is optional. */ }
+    }
+    const result = { enabled: visit?.enabled === true, channels: {} };
     for (const [name, fallback] of Object.entries(defaults)) {
       const channel = saved?.channels?.[name];
       result.channels[name] = {
         volume: Number.isFinite(channel?.volume) ? Math.max(0, Math.min(1, channel.volume)) : fallback,
-        muted: typeof channel?.muted === 'boolean' ? channel.muted : name === 'master' && !result.enabled,
+        muted: name === 'master' ? !result.enabled || visit?.masterMuted === true : channel?.muted === true,
       };
     }
     return result;
   }
-  let preferences = readPreferences();
+  const preferences = readPreferences();
+  save();
 
   let context;
   let loop;
@@ -32,7 +37,8 @@
   const activeCues = {};
 
   function save() {
-    try { localStorage.setItem(storageKey, JSON.stringify(preferences)); } catch { /* Keep session controls usable. */ }
+    try { localStorage.setItem(storageKey, JSON.stringify({channels: preferences.channels})); } catch { /* Optional. */ }
+    try { sessionStorage.setItem(visitKey, JSON.stringify({enabled: preferences.enabled, masterMuted: preferences.channels.master.muted})); } catch { /* Optional. */ }
   }
 
   function soundIsActive() {
@@ -47,9 +53,12 @@
       gain.setTargetAtTime(level, context.currentTime, .035);
     }
     const active = soundIsActive();
-    toggle.textContent = active ? 'Sound on' : 'Sound muted';
-    toggle.title = active ? 'Mute sound' : 'Enable sound';
-    toggle.setAttribute('aria-label', active ? 'Sound on. Mute sound' : 'Sound muted. Enable sound');
+    const requested = preferences.enabled && !preferences.channels.master.muted;
+    toggle.textContent = requested ? 'Sound on' : 'Sound muted';
+    toggle.title = requested ? 'Mute sound' : 'Enable sound';
+    toggle.setAttribute('aria-pressed', String(requested));
+    toggle.setAttribute('aria-label', requested ? 'Sound on. Mute sound' : 'Sound muted. Enable sound');
+    toggle.dataset.audioState = active ? 'playing' : requested ? 'waiting' : 'muted';
     for (const input of sliders) {
       const level = Math.round(preferences.channels[input.dataset.audioLevel].volume * 100);
       input.value = level;
@@ -86,18 +95,25 @@
         await context.resume();
       }
       if (context.state !== 'running' || loop) return;
-      const source = context.createBufferSource();
-      source.buffer = buffer(galleryVoices.loop(page, context.sampleRate));
-      source.loop = true;
-      source.connect(gains.background);
-      source.start();
-      loop = source;
+      startTrack();
     } catch {
       // Audio is optional. A later gesture can retry without interrupting navigation.
     } finally {
       starting = false;
       update();
     }
+  }
+
+  function startTrack() {
+    if (context?.state !== 'running') return;
+    const prior = loop;
+    const source = context.createBufferSource();
+    source.buffer = buffer(galleryVoices.loop(pageName(), context.sampleRate));
+    source.loop = true;
+    source.connect(gains.background);
+    source.start();
+    loop = source;
+    if (prior) { prior.stop(); prior.disconnect(); }
   }
 
   function cueChannel(kind) { return kind === 'scroll' ? 'scroll' : 'interface'; }
@@ -127,10 +143,19 @@
     return true;
   }
 
+  let navigating = false;
+  function mountPage() {
+  pageAbort?.abort();
+  pageAbort = new AbortController();
+  const {signal} = pageAbort;
+  toggle = document.querySelector('[data-audio-toggle]');
+  sliders = document.querySelectorAll('[data-audio-level]');
+  mutes = document.querySelectorAll('[data-audio-mute]');
+  mixerStatus = document.querySelector('.mixer-status');
   toggle.hidden = false;
   toggle.addEventListener('click', () => {
     if (mixerStatus) mixerStatus.textContent = '';
-    if (soundIsActive()) {
+    if (preferences.enabled && !preferences.channels.master.muted) {
       preferences.channels.master.muted = true;
     } else {
       preferences.enabled = true;
@@ -184,13 +209,12 @@
   }
 
   const menuLinks = document.querySelectorAll('.menu a, .title-bar a, .sound-mixer-link a');
-  let navigating = false;
   for (const link of menuLinks) {
     const kind = link.matches('.title-bar a') ? 'back' : 'select';
     link.addEventListener('click', event => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
         || link.hasAttribute('download') || (link.target && link.target !== '_self') || link.origin !== location.origin
-        || !cueAllowed(kind)) return;
+        || !preferences.enabled || preferences.channels.master.muted) return;
       event.preventDefault();
       if (navigating) return;
       navigating = true;
@@ -202,14 +226,15 @@
         if (finished) return;
         finished = true;
         clearTimeout(fallback);
-        location.assign(link.href);
+        void showPage(link.href);
       };
       const playThenNavigate = () => {
         if (finished) return;
         if (playCue(kind)) setTimeout(navigate, Math.ceil(buffers[kind].duration * 1000) + 12);
         else navigate();
       };
-      if (context?.state === 'running') playThenNavigate();
+      if (!cueAllowed(kind)) navigate();
+      else if (context?.state === 'running') playThenNavigate();
       else {
         // A browser that suspended audio after navigation may resume on this click.
         fallback = setTimeout(navigate, 225);
@@ -287,18 +312,86 @@
       });
     }
     strip.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', resetScroll);
-    window.addEventListener('pageshow', resetScroll);
+    window.addEventListener('scroll', onScroll, { passive: true, signal });
+    window.addEventListener('resize', resetScroll, {signal});
+    window.addEventListener('pageshow', resetScroll, {signal});
   }
 
-  window.addEventListener('pageshow', event => {
+  update();
+  }
+
+  const styles = new Map([...document.querySelectorAll('link[rel="stylesheet"]')].map(link => [link.href, Promise.resolve()]));
+  function preloadStyle(href) {
+    if (!styles.has(href)) {
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      const ready = new Promise((resolve, reject) => {
+        link.addEventListener('load', resolve, {once:true});
+        link.addEventListener('error', reject, {once:true});
+      });
+      styles.set(href, ready);
+      document.head.append(link);
+    }
+    return styles.get(href);
+  }
+
+  let displayed = location.href;
+  let ticket = 0;
+  async function showPage(href, replaceHistory = false) {
+    const request = ++ticket;
+    const target = new URL(href);
+    const controller = new AbortController();
+    let timeout;
+    try {
+      const result = await Promise.race([
+        (async () => {
+          const response = await fetch(target, {signal:controller.signal});
+          if (!response.ok || new URL(response.url).origin !== location.origin) throw Error('Not a gallery page');
+          const next = new DOMParser().parseFromString(await response.text(), 'text/html');
+          if (!next.body.querySelector('main') || !next.body.querySelector('[data-audio-toggle]')) throw Error('Not a gallery page');
+          await Promise.all([...next.querySelectorAll('link[rel="stylesheet"]')].map(el => preloadStyle(new URL(el.getAttribute('href'), target).href)));
+          return next;
+        })(),
+        new Promise((_, reject) => { timeout = setTimeout(() => { controller.abort(); reject(Error('Navigation timed out')); }, 4000); })
+      ]);
+      if (request !== ticket) return;
+      if (!replaceHistory && location.href !== target.href) history.pushState(null, '', target.href);
+      document.title = result.title;
+      document.body.className = result.body.className;
+      document.body.replaceChildren(...result.body.childNodes);
+      displayed = target.href;
+      document.dispatchEvent(new Event('gallery:page'));
+      mountPage();
+      startTrack();
+      update();
+      window.scrollTo(0, 0);
+      const focus = document.querySelector('main h1, main');
+      if (focus) { focus.setAttribute('tabindex', '-1'); focus.focus({preventScroll:true}); }
+    } catch {
+      if (request === ticket) {
+        if (replaceHistory) location.reload();
+        else location.assign(target.href);
+      }
+    } finally {
+      clearTimeout(timeout);
+      if (request === ticket) navigating = false;
+    }
+  }
+
+  window.addEventListener('popstate', () => {
+    if (location.href !== displayed) void showPage(location.href, true);
+  });
+  window.addEventListener('pageshow', () => {
     navigating = false;
-    if (!event.persisted) return;
-    preferences = readPreferences();
     update();
     if (preferences.enabled && !preferences.channels.master.muted) void start(true);
   });
-  update();
+  for (const type of ['pointerdown', 'keydown']) {
+    document.addEventListener(type, () => {
+      if (preferences.enabled && !preferences.channels.master.muted && !soundIsActive()) void start();
+    }, {capture:true, passive:true});
+  }
+  mountPage();
   if (preferences.enabled && !preferences.channels.master.muted) void start(true);
 })();

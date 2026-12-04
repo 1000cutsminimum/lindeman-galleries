@@ -1,4 +1,5 @@
 (() => {
+  function init() {
   const gallery = document.querySelector('.collage');
   if (!gallery) return;
   const radios = [...gallery.querySelectorAll('.work-list input[type="radio"]')];
@@ -10,7 +11,6 @@
     gallery.classList.add('is-interactive');
   }
   gallery.addEventListener('change', showSelected);
-  window.addEventListener('pageshow', showSelected);
   showSelected();
 
   const viewer = document.querySelector('.art-viewer');
@@ -36,4 +36,7 @@
     if (opener?.isConnected) opener.focus({preventScroll: true});
     opener = null;
   });
+  }
+  document.addEventListener('gallery:page', init);
+  init();
 })();
