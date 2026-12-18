@@ -20,7 +20,8 @@
       mountViewer(gallery, '.work-enlarge', (link, image) =>
         link.closest('figure')?.querySelector('.work-details dd')?.textContent.trim() || image.alt);
     } else {
-      mountViewer(sculpture, '.sculpture-enlarge', (_link, image) => image.alt);
+      mountViewer(sculpture, '.sculpture-enlarge', link =>
+        link.closest('.case-study')?.querySelector('h3')?.textContent.trim() || 'Sculpture');
     }
   }
 
