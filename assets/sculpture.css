@@ -35,3 +35,5 @@
   background: #d9d5d0;
   border: 1px solid #a2978b;
 }
+.case-views .sculpture-enlarge { display: block; min-width: 0; cursor: zoom-in; }
+.case-views .sculpture-enlarge:focus-visible { outline: 3px solid #24201c; outline-offset: 2px; }
